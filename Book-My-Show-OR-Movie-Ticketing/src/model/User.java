@@ -17,4 +17,8 @@ public class User implements Observer {
     public void notifyObserver(Movie movie){
         System.out.println("Observer notified for release of movie " + movie.getName());
     }
+
+    public Long getId() {
+        return id;
+    }
 }

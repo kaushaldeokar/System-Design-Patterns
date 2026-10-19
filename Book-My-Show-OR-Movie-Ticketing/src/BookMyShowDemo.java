@@ -1,7 +1,10 @@
+import concurrency.BookingManager;
 import enums.SeatType;
 import model.*;
+import service.BookMyShow;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class BookMyShowDemo {
 
@@ -22,7 +25,6 @@ public class BookMyShowDemo {
         amc.addScreen(screen1);
 
         Movie matrix = bookMyShow.addMovie(1000L, "The Matrix");
-        User alice  = bookMyShow.createUser(200L, "Alice");
 
         Show matrixShow = bookMyShow.addShow(
                 5000L, matrix.getId(), amc.getId(), screen1.getId(),
@@ -34,5 +36,49 @@ public class BookMyShowDemo {
 
         System.out.println("Demo ran: show " + matrixShow.getId()
                 + " at " + matrixShow.getDateTime());
+
+        // User Flow
+        User alice  = bookMyShow.createUser(200L, "Alice");
+        matrix.addObserver(alice);
+        matrix.notifyObservers(matrix);
+
+        List<Show> shows = bookMyShow.getShowsForMovieInCity(matrix.getId(), nyc.getId());
+
+        // try booking the first show available
+
+        Show show = shows.getFirst();
+
+        // Booking creation
+
+        // ---------- pick seats ----------
+        List<ShowSeat> desiredSeats = List.of(
+                show.getShowSeats().get(0),   // A1
+                show.getShowSeats().get(1)    // A2
+        );
+
+        // ---------- book ----------
+        Booking booking = BookingManager.INSTANCE.createBooking(
+                9000L,               // bookingId
+                alice.getId(),       // userId
+                show.getId(),        // showId
+                desiredSeats,
+                500.0                // price — TODO: compute from pricing strategy
+        );
+
+        if (booking == null) {
+            System.out.println("Booking failed — seats unavailable");
+            return;
+        }
+
+        System.out.println("Booking " + booking.getId() + " created for "
+                + alice.getId() + " — seats: " + booking.getSeats());
+
+
+
+
+
+
+
+
     }
 }

@@ -5,7 +5,7 @@ import enums.SeatStatus;
 public class ShowSeat {
     private Seat seat;
     private SeatStatus status;
-    private String lockedBy;   // userId that currently holds the lock, null if none
+    private Long lockedBy;   // userId that currently holds the lock, null if none
 
     public ShowSeat(Seat seat) {
         this.seat = seat;
@@ -29,11 +29,13 @@ public class ShowSeat {
         this.status = status;
     }
 
-    public String getLockedBy() {
+    public Long getLockedBy() {
         return lockedBy;
     }
 
-    public void setLockedBy(String lockedBy) {
+    public void setLockedBy(Long lockedBy) {
         this.lockedBy = lockedBy;
     }
+
+
 }

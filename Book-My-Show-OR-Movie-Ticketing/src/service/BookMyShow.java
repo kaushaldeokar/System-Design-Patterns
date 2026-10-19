@@ -1,6 +1,9 @@
+package service;
+
 import model.*;
 
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -75,4 +78,39 @@ public enum BookMyShow {
     public Cinema addCinema(Long id, String name, City city) {
         return addCinema(id, name, city.getId());
     }
+
+
+    // ---------- queries ----------
+
+    /**
+     * All movies currently registered in the system.
+     */
+    public List<Movie> getAllMovies() {
+        return List.copyOf(movies.values());
+    }
+
+    /**
+     * All shows for a given movie across all cinemas.
+     * Returns an empty list if the movie doesn't exist or has no shows.
+     */
+
+    public List<Show> getShowsForMovie(Long movieId) {
+        Movie movie = movies.get(movieId);
+        if (movie == null) throw new IllegalArgumentException("Unknown movie: " + movieId);
+        return shows.values().stream()
+                .filter(s -> movieId.equals(s.getMovie().getId()))
+                .toList();
+    }
+
+    public List<Show> getShowsForMovieInCity(Long movieId, Long cityId) {
+        return getShowsForMovie(movieId).stream()
+                .filter(s -> s.getCinema() != null
+                        && s.getCinema().getCity() != null
+                        && cityId.equals(s.getCinema().getCity().getId()))
+                .toList();
+    }
+
+
+
+
 }
