@@ -73,6 +73,8 @@ public class BookMyShowDemo {
         System.out.println("Booking " + booking.getId() + " created for "
                 + alice.getId() + " — seats: " + booking.getSeats());
 
+        System.out.println(booking.getSeats().get(0).getStatus());
+
 
 
 
