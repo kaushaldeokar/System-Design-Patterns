@@ -141,6 +141,11 @@ final class LogAgent implements Observer {
 //    }
 //}
 
+//Learning -
+//Use Composition rather than Inheritance in Observer
+//Use Big Decimal / Integer if required
+//for concurreny on list use copy on write array
+
 
 public class StockObserver{
 
